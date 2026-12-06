@@ -1,0 +1,14 @@
+# Environment & secrets
+.env
+.env.*
+*.key
+kairali-secrets/
+~/
+
+# Dependencies & build output
+node_modules/
+dist/
+
+# Supabase local temp state
+supabase/.temp/
+supabase/.branches/

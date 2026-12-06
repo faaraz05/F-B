@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public, auth, app;
 
-select plan(51);
+select plan(55);
 
 -- ---------------------------------------------------------------------------
 -- 1. Verify RLS is enabled on all 8 Week 1 tables
@@ -47,15 +47,15 @@ insert into public.customers (name, type, route_id)
 values ('Kairali Mart', 'retailer', (select id from public.routes where name = 'North Route'));
 
 insert into public.products (name, price, recyclable, shelf_life_days)
-values ('Chapathi', 5.00, true, 2);
+values ('Test Chapathi', 5.00, true, 2);
 
 insert into public.product_prices (product_id, price)
-values ((select id from public.products where name = 'Chapathi'), 5.00);
+values ((select id from public.products where name = 'Test Chapathi'), 5.00);
 
 insert into public.customer_prices (customer_id, product_id, price)
 values (
   (select id from public.customers where name = 'Kairali Mart'),
-  (select id from public.products where name = 'Chapathi'),
+  (select id from public.products where name = 'Test Chapathi'),
   4.50
 );
 
@@ -138,7 +138,7 @@ select is((select count(*) from public.activity_log), 0::bigint, 'sales cannot r
 -- Sales can read routes, customers, products, product_prices, customer_prices
 select is((select count(*) from public.routes), 1::bigint, 'sales can read routes');
 select is((select count(*) from public.customers), 1::bigint, 'sales can read customers');
-select is((select count(*) from public.products), 1::bigint, 'sales can read products');
+select is((select count(*) from public.products where name = 'Test Chapathi'), 1::bigint, 'sales can read products');
 select is((select count(*) from public.product_prices), 1::bigint, 'sales can read product_prices');
 select is((select count(*) from public.customer_prices), 1::bigint, 'sales can read customer_prices');
 
@@ -240,9 +240,9 @@ select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-1111111
 select is(app.current_role(), 'owner', 'app.current_role() returns owner');
 
 -- Owner can read employees, profiles, activity_log
-select is((select count(*) from public.employees), 4::bigint, 'owner can read employees');
-select is((select count(*) from public.profiles), 4::bigint, 'owner can read profiles');
-select is((select count(*) from public.activity_log), 2::bigint, 'owner can read activity_log');
+select is((select count(*) from public.employees where name in ('Test Owner', 'Test Accountant', 'Test Sales', 'Inactive Staff')), 4::bigint, 'owner can read employees');
+select is((select count(*) from public.profiles where user_id in ('11111111-1111-1111-1111-111111111111','22222222-2222-2222-2222-222222222222','33333333-3333-3333-3333-333333333333','44444444-4444-4444-4444-444444444444')), 4::bigint, 'owner can read profiles');
+select is((select count(*) from public.activity_log where action in ('seed', 'create') and entity_id in ('1', '2')), 2::bigint, 'owner can read activity_log');
 
 -- Owner can write employees, profiles, product_prices, and insert activity_log
 select lives_ok(

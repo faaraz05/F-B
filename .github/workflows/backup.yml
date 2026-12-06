@@ -1,0 +1,70 @@
+# DEFERRED: see docs/DEFERRED.md
+# Nightly off-platform encrypted backups to Cloudflare R2 remain disabled
+# until production hosting is active.
+
+name: Backup Production Database (Deferred)
+
+on:
+  workflow_dispatch:
+  # DEFERRED: enable at go-live (02:00 IST = 20:30 UTC daily)
+  # schedule:
+  #   - cron: "30 20 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup-production
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    name: Dump, Encrypt, and Upload Backup
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Install PostgreSQL 17 client and age
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends curl ca-certificates gnupg age
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc --fail https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(. /etc/os-release && echo "$VERSION_CODENAME")-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends postgresql-client-17
+
+      - name: Dump via session pooler, compress, and encrypt with age
+        env:
+          PROD_DB_URL: ${{ secrets.PROD_DB_URL }}
+          AGE_PUBLIC_KEY: ${{ secrets.AGE_PUBLIC_KEY }}
+        run: |
+          set -euo pipefail
+          STAMP="$(date -u +%Y-%m-%dT%H-%M-%SZ)"
+          DUMP_FILE="kairali-${STAMP}.sql.gz"
+          ARCHIVE="kairali-${STAMP}.sql.gz.age"
+          trap 'rm -f "$DUMP_FILE"' EXIT
+          pg_dump --format=plain --no-owner --no-acl --dbname="$PROD_DB_URL" \
+            | gzip -9 > "$DUMP_FILE"
+          age -r "$AGE_PUBLIC_KEY" -o "$ARCHIVE" "$DUMP_FILE"
+          rm -f "$DUMP_FILE"
+          test -s "$ARCHIVE"
+          echo "ARCHIVE_NAME=${ARCHIVE}" >> "$GITHUB_ENV"
+
+      - name: Upload encrypted dump to Cloudflare R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          aws s3 cp "$ARCHIVE_NAME" "s3://${R2_BUCKET}/daily/${ARCHIVE_NAME}" \
+            --endpoint-url "$R2_ENDPOINT"
+
+      - name: Delete any temporary dump or archive files
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -f kairali-*.sql kairali-*.sql.gz kairali-*.sql.gz.age
