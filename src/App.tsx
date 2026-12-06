@@ -10,9 +10,16 @@ import { ToastProvider } from "./components/Toast";
 import { CustomerDetailPage } from "./features/customers/CustomerDetailPage";
 import { CustomerPricesPage } from "./features/customers/CustomerPricesPage";
 import { CustomersPage } from "./features/customers/CustomersPage";
+import { DeliveryPage } from "./features/delivery";
 import { ActivityLogPage, EmployeesPage } from "./features/employees";
+import {
+  DailyOrderSummaryPage,
+  OrderDetailPage,
+  OrdersPage,
+} from "./features/orders";
 import { ProductDetailPage } from "./features/products/ProductDetailPage";
 import { ProductsPage } from "./features/products/ProductsPage";
+import { ProductionPage } from "./features/production";
 import { StockPage } from "./features/stock";
 
 function RoleDefaultRedirect() {
@@ -27,6 +34,9 @@ function RoleDefaultRedirect() {
 
 const IMPLEMENTED_PATHS = new Set([
   "/customers",
+  "/orders",
+  "/deliveries",
+  "/production",
   "/products",
   "/stock",
   "/employees",
@@ -71,6 +81,42 @@ export function App() {
                       path="/customers/:id/prices"
                       element={<CustomerPricesPage />}
                     />
+                  </Route>
+
+                  {/* Orders (Owner & Sales R/W; Accountant read-only) */}
+                  <Route
+                    element={
+                      <RequireRole
+                        allowedRoles={["owner", "accountant", "sales"]}
+                      />
+                    }
+                  >
+                    <Route path="/orders" element={<OrdersPage />} />
+                    <Route
+                      path="/orders/summary"
+                      element={<DailyOrderSummaryPage />}
+                    />
+                    <Route path="/orders/:id" element={<OrderDetailPage />} />
+                  </Route>
+
+                  {/* Deliveries (Owner & Accountant see all; Sales sees/confirms own) */}
+                  <Route
+                    element={
+                      <RequireRole
+                        allowedRoles={["owner", "accountant", "sales"]}
+                      />
+                    }
+                  >
+                    <Route path="/deliveries" element={<DeliveryPage />} />
+                  </Route>
+
+                  {/* Production (Owner & Accountant only; Sales blocked) */}
+                  <Route
+                    element={
+                      <RequireRole allowedRoles={["owner", "accountant"]} />
+                    }
+                  >
+                    <Route path="/production" element={<ProductionPage />} />
                   </Route>
 
                   {/* Products (Sales sees read-only list/price, no recipes) */}
