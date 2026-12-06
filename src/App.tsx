@@ -10,6 +10,10 @@ import { ToastProvider } from "./components/Toast";
 import { CustomerDetailPage } from "./features/customers/CustomerDetailPage";
 import { CustomerPricesPage } from "./features/customers/CustomerPricesPage";
 import { CustomersPage } from "./features/customers/CustomersPage";
+import { ActivityLogPage, EmployeesPage } from "./features/employees";
+import { ProductDetailPage } from "./features/products/ProductDetailPage";
+import { ProductsPage } from "./features/products/ProductsPage";
+import { StockPage } from "./features/stock";
 
 function RoleDefaultRedirect() {
   const { profile } = useAuth();
@@ -20,6 +24,14 @@ function RoleDefaultRedirect() {
     />
   );
 }
+
+const IMPLEMENTED_PATHS = new Set([
+  "/customers",
+  "/products",
+  "/stock",
+  "/employees",
+  "/activity-log",
+]);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -40,6 +52,7 @@ export function App() {
               <Route path="/login" element={<LoginPage />} />
               <Route element={<RequireAuth />}>
                 <Route element={<AppLayout />}>
+                  {/* Customers */}
                   <Route
                     element={
                       <RequireRole
@@ -60,25 +73,59 @@ export function App() {
                     />
                   </Route>
 
-                  {NAV_ITEMS.filter((item) => item.to !== "/customers").map(
-                    (item) => (
+                  {/* Products (Sales sees read-only list/price, no recipes) */}
+                  <Route
+                    element={
+                      <RequireRole
+                        allowedRoles={["owner", "accountant", "sales"]}
+                      />
+                    }
+                  >
+                    <Route path="/products" element={<ProductsPage />} />
+                    <Route
+                      path="/products/:id"
+                      element={<ProductDetailPage />}
+                    />
+                  </Route>
+
+                  {/* Stock Inputs (Owner & Accountant only) */}
+                  <Route
+                    element={
+                      <RequireRole allowedRoles={["owner", "accountant"]} />
+                    }
+                  >
+                    <Route path="/stock" element={<StockPage />} />
+                  </Route>
+
+                  {/* Employees & Activity Log (Owner only) */}
+                  <Route element={<RequireRole allowedRoles={["owner"]} />}>
+                    <Route path="/employees" element={<EmployeesPage />} />
+                    <Route
+                      path="/activity-log"
+                      element={<ActivityLogPage />}
+                    />
+                  </Route>
+
+                  {/* Remaining milestone placeholders */}
+                  {NAV_ITEMS.filter(
+                    (item) => !IMPLEMENTED_PATHS.has(item.to),
+                  ).map((item) => (
+                    <Route
+                      key={item.to}
+                      element={<RequireRole allowedRoles={item.roles} />}
+                    >
                       <Route
-                        key={item.to}
-                        element={<RequireRole allowedRoles={item.roles} />}
-                      >
-                        <Route
-                          path={item.to}
-                          element={
-                            <HomePage
-                              sectionTitle={
-                                item.to === "/" ? undefined : item.label
-                              }
-                            />
-                          }
-                        />
-                      </Route>
-                    ),
-                  )}
+                        path={item.to}
+                        element={
+                          <HomePage
+                            sectionTitle={
+                              item.to === "/" ? undefined : item.label
+                            }
+                          />
+                        }
+                      />
+                    </Route>
+                  ))}
                   <Route path="*" element={<RoleDefaultRedirect />} />
                 </Route>
               </Route>

@@ -37,6 +37,38 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"batch_materials": {
+                  Row: {
+                    "batch_id": number,"created_at": string,"id": number,"is_overridden": boolean,"material_id": number,"planned_qty": number,"qty_used": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "batch_id": number,"created_at"?: string,"id"?: never,"is_overridden"?: boolean,"material_id": number,"planned_qty": number,"qty_used": number,"updated_at"?: string
+                  }
+                  Update: {
+                    "batch_id"?: number,"created_at"?: string,"id"?: never,"is_overridden"?: boolean,"material_id"?: number,"planned_qty"?: number,"qty_used"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "batch_materials_batch_id_fkey"
+      columns: ["batch_id"]
+isOneToOne: false
+      referencedRelation: "production_batches"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "batch_materials_material_id_fkey"
+      columns: ["material_id"]
+isOneToOne: false
+      referencedRelation: "raw_materials"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "batch_materials_material_id_fkey"
+      columns: ["material_id"]
+isOneToOne: false
+      referencedRelation: "v_raw_material_stock"
+      referencedColumns: ["material_id"]
+    }
+                  ]
                 },"customer_prices": {
                   Row: {
                     "active": boolean,"created_at": string,"customer_id": number,"id": number,"price": number,"product_id": number,"updated_at": string
@@ -67,6 +99,18 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "v_finished_goods_stock"
       referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "customer_prices_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_product_cost"
+      referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "customer_prices_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_recycled_stock"
+      referencedColumns: ["product_id"]
     }
                   ]
                 },"customers": {
@@ -86,6 +130,52 @@ isOneToOne: false
       columns: ["route_id"]
 isOneToOne: false
       referencedRelation: "routes"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"deliveries": {
+                  Row: {
+                    "client_request_id": string | null,"created_at": string,"created_by": string | null,"delivered_on": string,"driver_id": string,"id": number,"route_id": number | null,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_request_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"delivered_on"?: string,"driver_id": string,"id"?: never,"route_id"?: number | null,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "client_request_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"delivered_on"?: string,"driver_id"?: string,"id"?: never,"route_id"?: number | null,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "deliveries_route_id_fkey"
+      columns: ["route_id"]
+isOneToOne: false
+      referencedRelation: "routes"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"delivery_items": {
+                  Row: {
+                    "confirmed_at": string | null,"confirmed_by": string | null,"created_at": string,"delivered": number,"delivery_id": number,"id": number,"order_item_id": number,"over_delivered": boolean,"reason": string | null,"returned": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "confirmed_at"?: string | null,"confirmed_by"?: string | null,"created_at"?: string,"delivered"?: number,"delivery_id": number,"id"?: never,"order_item_id": number,"over_delivered"?: boolean,"reason"?: string | null,"returned"?: number,"updated_at"?: string
+                  }
+                  Update: {
+                    "confirmed_at"?: string | null,"confirmed_by"?: string | null,"created_at"?: string,"delivered"?: number,"delivery_id"?: number,"id"?: never,"order_item_id"?: number,"over_delivered"?: boolean,"reason"?: string | null,"returned"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "delivery_items_delivery_id_fkey"
+      columns: ["delivery_id"]
+isOneToOne: false
+      referencedRelation: "deliveries"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "delivery_items_order_item_id_fkey"
+      columns: ["order_item_id"]
+isOneToOne: true
+      referencedRelation: "order_items"
       referencedColumns: ["id"]
     }
                   ]
@@ -127,6 +217,164 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "v_finished_goods_stock"
       referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "finished_goods_movements_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_product_cost"
+      referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "finished_goods_movements_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_recycled_stock"
+      referencedColumns: ["product_id"]
+    }
+                  ]
+                },"order_items": {
+                  Row: {
+                    "created_at": string,"id": number,"order_id": number,"product_id": number,"qty": number,"unit_price": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: never,"order_id": number,"product_id": number,"qty": number,"unit_price": number,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: never,"order_id"?: number,"product_id"?: number,"qty"?: number,"unit_price"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "order_items_order_id_fkey"
+      columns: ["order_id"]
+isOneToOne: false
+      referencedRelation: "orders"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "order_items_order_id_fkey"
+      columns: ["order_id"]
+isOneToOne: false
+      referencedRelation: "v_order_value"
+      referencedColumns: ["order_id"]
+    },{
+      foreignKeyName: "order_items_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "products"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "order_items_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_finished_goods_stock"
+      referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "order_items_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_product_cost"
+      referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "order_items_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_recycled_stock"
+      referencedColumns: ["product_id"]
+    }
+                  ]
+                },"order_template_items": {
+                  Row: {
+                    "created_at": string,"id": number,"product_id": number,"qty": number,"template_id": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: never,"product_id": number,"qty": number,"template_id": number,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: never,"product_id"?: number,"qty"?: number,"template_id"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "order_template_items_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "products"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "order_template_items_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_finished_goods_stock"
+      referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "order_template_items_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_product_cost"
+      referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "order_template_items_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_recycled_stock"
+      referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "order_template_items_template_id_fkey"
+      columns: ["template_id"]
+isOneToOne: false
+      referencedRelation: "order_templates"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"order_templates": {
+                  Row: {
+                    "active": boolean,"created_at": string,"created_by": string | null,"customer_id": number,"id": number,"name": string,"notes": string | null,"route_id": number | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"created_at"?: string,"created_by"?: string | null,"customer_id": number,"id"?: never,"name": string,"notes"?: string | null,"route_id"?: number | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "active"?: boolean,"created_at"?: string,"created_by"?: string | null,"customer_id"?: number,"id"?: never,"name"?: string,"notes"?: string | null,"route_id"?: number | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "order_templates_customer_id_fkey"
+      columns: ["customer_id"]
+isOneToOne: false
+      referencedRelation: "customers"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "order_templates_route_id_fkey"
+      columns: ["route_id"]
+isOneToOne: false
+      referencedRelation: "routes"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"orders": {
+                  Row: {
+                    "cancel_reason": string | null,"client_request_id": string | null,"created_at": string,"created_by": string | null,"customer_id": number,"delivery_date": string,"id": number,"notes": string | null,"order_date": string,"route_id": number | null,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cancel_reason"?: string | null,"client_request_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"customer_id": number,"delivery_date": string,"id"?: never,"notes"?: string | null,"order_date"?: string,"route_id"?: number | null,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "cancel_reason"?: string | null,"client_request_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"customer_id"?: number,"delivery_date"?: string,"id"?: never,"notes"?: string | null,"order_date"?: string,"route_id"?: number | null,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "orders_customer_id_fkey"
+      columns: ["customer_id"]
+isOneToOne: false
+      referencedRelation: "customers"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "orders_route_id_fkey"
+      columns: ["route_id"]
+isOneToOne: false
+      referencedRelation: "routes"
+      referencedColumns: ["id"]
     }
                   ]
                 },"product_prices": {
@@ -153,7 +401,115 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "v_finished_goods_stock"
       referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "product_prices_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_product_cost"
+      referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "product_prices_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_recycled_stock"
+      referencedColumns: ["product_id"]
     }
+                  ]
+                },"production_batches": {
+                  Row: {
+                    "batch_no": string,"client_request_id": string | null,"created_at": string,"created_by": string | null,"expiry_date": string,"id": number,"product_id": number,"production_date": string,"qty_produced": number,"recycled_used": number,"updated_at": string,"wastage_qty": number,"wastage_reason": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "batch_no": string,"client_request_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"expiry_date": string,"id"?: never,"product_id": number,"production_date": string,"qty_produced": number,"recycled_used"?: number,"updated_at"?: string,"wastage_qty"?: number,"wastage_reason"?: string | null
+                  }
+                  Update: {
+                    "batch_no"?: string,"client_request_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"expiry_date"?: string,"id"?: never,"product_id"?: number,"production_date"?: string,"qty_produced"?: number,"recycled_used"?: number,"updated_at"?: string,"wastage_qty"?: number,"wastage_reason"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "production_batches_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "products"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "production_batches_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_finished_goods_stock"
+      referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "production_batches_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_product_cost"
+      referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "production_batches_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_recycled_stock"
+      referencedColumns: ["product_id"]
+    }
+                  ]
+                },"production_plan_items": {
+                  Row: {
+                    "created_at": string,"id": number,"ordered_qty": number,"plan_id": number,"planned_qty": number,"product_id": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: never,"ordered_qty"?: number,"plan_id": number,"planned_qty"?: number,"product_id": number,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: never,"ordered_qty"?: number,"plan_id"?: number,"planned_qty"?: number,"product_id"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "production_plan_items_plan_id_fkey"
+      columns: ["plan_id"]
+isOneToOne: false
+      referencedRelation: "production_plans"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "production_plan_items_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "products"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "production_plan_items_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_finished_goods_stock"
+      referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "production_plan_items_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_product_cost"
+      referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "production_plan_items_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_recycled_stock"
+      referencedColumns: ["product_id"]
+    }
+                  ]
+                },"production_plans": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"day_closed_at": string | null,"id": number,"notes": string | null,"plan_date": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"day_closed_at"?: string | null,"id"?: never,"notes"?: string | null,"plan_date": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"day_closed_at"?: string | null,"id"?: never,"notes"?: string | null,"plan_date"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
                   ]
                 },"products": {
                   Row: {
@@ -337,6 +693,94 @@ isOneToOne: true
 isOneToOne: true
       referencedRelation: "v_finished_goods_stock"
       referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "recipes_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: true
+      referencedRelation: "v_product_cost"
+      referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "recipes_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: true
+      referencedRelation: "v_recycled_stock"
+      referencedColumns: ["product_id"]
+    }
+                  ]
+                },"recycle_entries": {
+                  Row: {
+                    "client_request_id": string | null,"created_at": string,"entry_date": string,"id": number,"loss_pct": number,"loss_qty": number,"loss_value": number,"product_id": number,"qty_returned": number,"source": string,"source_id": number | null,"updated_at": string,"usable_qty": number,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_request_id"?: string | null,"created_at"?: string,"entry_date"?: string,"id"?: never,"loss_pct": number,"loss_qty": number,"loss_value"?: number,"product_id": number,"qty_returned": number,"source": string,"source_id"?: number | null,"updated_at"?: string,"usable_qty": number,"user_id"?: string
+                  }
+                  Update: {
+                    "client_request_id"?: string | null,"created_at"?: string,"entry_date"?: string,"id"?: never,"loss_pct"?: number,"loss_qty"?: number,"loss_value"?: number,"product_id"?: number,"qty_returned"?: number,"source"?: string,"source_id"?: number | null,"updated_at"?: string,"usable_qty"?: number,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "recycle_entries_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "products"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "recycle_entries_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_finished_goods_stock"
+      referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "recycle_entries_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_product_cost"
+      referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "recycle_entries_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_recycled_stock"
+      referencedColumns: ["product_id"]
+    }
+                  ]
+                },"recycled_stock_movements": {
+                  Row: {
+                    "created_at": string,"id": number,"product_id": number,"qty": number,"source_id": number | null,"source_table": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: never,"product_id": number,"qty": number,"source_id"?: number | null,"source_table": string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: never,"product_id"?: number,"qty"?: number,"source_id"?: number | null,"source_table"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "recycled_stock_movements_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "products"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "recycled_stock_movements_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_finished_goods_stock"
+      referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "recycled_stock_movements_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_product_cost"
+      referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "recycled_stock_movements_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_recycled_stock"
+      referencedColumns: ["product_id"]
     }
                   ]
                 },"routes": {
@@ -370,9 +814,69 @@ isOneToOne: true
                 }
           }
           Views: {
-            "v_finished_goods_stock": {
+            "v_daily_order_summary": {
+                  Row: {
+                    "delivery_date": string,"product_id": number,"product_name": string,"route_id": number | null,"route_name": string | null,"total_qty": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "order_items_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "products"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "order_items_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_finished_goods_stock"
+      referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "order_items_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_product_cost"
+      referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "order_items_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_recycled_stock"
+      referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "orders_route_id_fkey"
+      columns: ["route_id"]
+isOneToOne: false
+      referencedRelation: "routes"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"v_finished_goods_stock": {
                   Row: {
                     "active": boolean,"name": string,"product_id": number,"recyclable": boolean,"shelf_life_days": number,"stock_qty": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"v_order_value": {
+                  Row: {
+                    "customer_id": number,"effective_value": number | null,"order_id": number,"ordered_value": number | null,"status": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "orders_customer_id_fkey"
+      columns: ["customer_id"]
+isOneToOne: false
+      referencedRelation: "customers"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"v_product_cost": {
+                  Row: {
+                    "cost_per_100_pieces": number | null,"cost_per_piece": number | null,"product_id": number,"product_name": string,"selling_price": number
                   }
                   ComputedFields: never
                   Relationships: [
@@ -386,17 +890,51 @@ isOneToOne: true
                   Relationships: [
                     
                   ]
+                },"v_recycled_stock": {
+                  Row: {
+                    "active": boolean,"name": string,"product_id": number,"recyclable": boolean,"stock_qty": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"v_wastage_report": {
+                  Row: {
+                    "product_id": number | null,"product_name": string,"recycle_loss_qty": number | null,"recycle_loss_value": number | null,"report_date": string | null,"total_loss_qty": number | null,"total_loss_value": number | null,"wastage_qty": number | null,"wastage_value": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
                 }
           }
           Functions: {
             "adjust_stock":
 { Args: { "p_client_request_id"?: string,"p_item_id": number,"p_kind": string,"p_qty": number,"p_reason": string }; Returns: number
                            },
+"cancel_order":
+{ Args: { "p_order_id": number,"p_reason": string }; Returns: undefined
+                           },
 "change_price":
 { Args: { "p_price": number,"p_product_id": number }; Returns: number
                            },
+"confirm_delivery":
+{ Args: { "p_client_request_id"?: string,"p_delivery_id": number,"p_lines": Json }; Returns: undefined
+                           },
+"create_delivery":
+{ Args: { "p_client_request_id"?: string,"p_delivered_on": string,"p_driver_id": string,"p_order_item_ids": (number)[],"p_route_id": number }; Returns: number
+                           },
+"create_order":
+{ Args: { "p_client_request_id"?: string,"p_customer_id": number,"p_delivery_date": string,"p_items": Json,"p_notes"?: string,"p_route_id": number }; Returns: number
+                           },
+"create_production_plan":
+{ Args: { "p_plan_date": string }; Returns: number
+                           },
 "create_purchase":
 { Args: { "p_bill_no": string,"p_client_request_id"?: string,"p_items": Json,"p_notes"?: string,"p_purchase_date": string,"p_supplier_id": number }; Returns: number
+                           },
+"edit_order":
+{ Args: { "p_delivery_date": string,"p_items": Json,"p_notes"?: string,"p_order_id": number,"p_route_id": number }; Returns: Json
                            },
 "get_my_profile":
 { Args: Record<PropertyKey, never>; Returns: {
@@ -409,11 +947,26 @@ isOneToOne: true
 "latest_rate":
 { Args: { "p_material_id": number }; Returns: number
                            },
+"record_batch":
+{ Args: { "p_allow_negative"?: boolean,"p_client_request_id"?: string,"p_negative_reason"?: string,"p_overrides"?: Json,"p_product_id": number,"p_production_date": string,"p_qty_produced": number,"p_recycled_used"?: number,"p_wastage_qty"?: number,"p_wastage_reason"?: string }; Returns: Json
+                           },
+"recycle_stock":
+{ Args: { "p_client_request_id"?: string,"p_entry_date"?: string,"p_loss_pct"?: number,"p_product_id": number,"p_qty": number,"p_source"?: string,"p_source_id"?: number }; Returns: number
+                           },
+"repeat_order":
+{ Args: { "p_client_request_id"?: string,"p_new_delivery_date": string,"p_source_id": number,"p_source_type": string }; Returns: number
+                           },
+"save_order_template":
+{ Args: { "p_customer_id": number,"p_items": Json,"p_name": string,"p_notes"?: string,"p_route_id": number }; Returns: number
+                           },
 "set_customer_price":
 { Args: { "p_active"?: boolean,"p_customer_id": number,"p_price": number,"p_product_id": number }; Returns: number
                            },
 "set_opening_stock":
 { Args: { "p_client_request_id"?: string,"p_material_id": number,"p_qty": number }; Returns: number
+                           },
+"update_production_plan_item":
+{ Args: { "p_plan_id": number,"p_planned_qty": number,"p_product_id": number }; Returns: undefined
                            }
           }
           Enums: {
