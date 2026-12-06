@@ -69,6 +69,20 @@ isOneToOne: false
       referencedColumns: ["material_id"]
     }
                   ]
+                },"cash_closings": {
+                  Row: {
+                    "actual_cash": number,"closed_by": string,"closing_date": string,"created_at": string,"diff": number,"expected_cash": number,"float_change_reason": string | null,"id": number,"opening_float": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actual_cash": number,"closed_by"?: string,"closing_date": string,"created_at"?: string,"diff": number,"expected_cash": number,"float_change_reason"?: string | null,"id"?: never,"opening_float": number,"updated_at"?: string
+                  }
+                  Update: {
+                    "actual_cash"?: number,"closed_by"?: string,"closing_date"?: string,"created_at"?: string,"diff"?: number,"expected_cash"?: number,"float_change_reason"?: string | null,"id"?: never,"opening_float"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"customer_prices": {
                   Row: {
                     "active": boolean,"created_at": string,"customer_id": number,"id": number,"price": number,"product_id": number,"updated_at": string
@@ -193,6 +207,40 @@ isOneToOne: true
                   Relationships: [
                     
                   ]
+                },"expense_categories": {
+                  Row: {
+                    "active": boolean,"created_at": string,"id": number,"name": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"created_at"?: string,"id"?: never,"name": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "active"?: boolean,"created_at"?: string,"id"?: never,"name"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"expenses": {
+                  Row: {
+                    "amount": number,"category_id": number,"client_request_id": string | null,"created_at": string,"id": number,"note": string | null,"payment_mode": string,"spent_on": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount": number,"category_id": number,"client_request_id"?: string | null,"created_at"?: string,"id"?: never,"note"?: string | null,"payment_mode"?: string,"spent_on"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "amount"?: number,"category_id"?: number,"client_request_id"?: string | null,"created_at"?: string,"id"?: never,"note"?: string | null,"payment_mode"?: string,"spent_on"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "expenses_category_id_fkey"
+      columns: ["category_id"]
+isOneToOne: false
+      referencedRelation: "expense_categories"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"finished_goods_movements": {
                   Row: {
                     "batch_id": number | null,"client_request_id": string | null,"created_at": string,"id": number,"product_id": number,"qty": number,"reason": string | null,"source_id": number | null,"source_table": string,"type": string,"updated_at": string,"user_id": string
@@ -249,6 +297,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "orders"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "order_items_order_id_fkey"
+      columns: ["order_id"]
+isOneToOne: false
+      referencedRelation: "v_order_payment_status"
+      referencedColumns: ["order_id"]
     },{
       foreignKeyName: "order_items_order_id_fkey"
       columns: ["order_id"]
@@ -374,6 +428,154 @@ isOneToOne: false
       columns: ["route_id"]
 isOneToOne: false
       referencedRelation: "routes"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"payment_allocations": {
+                  Row: {
+                    "amount": number,"created_at": string,"id": number,"order_id": number | null,"payment_id": number,"pos_sale_id": number | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount": number,"created_at"?: string,"id"?: never,"order_id"?: number | null,"payment_id": number,"pos_sale_id"?: number | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "amount"?: number,"created_at"?: string,"id"?: never,"order_id"?: number | null,"payment_id"?: number,"pos_sale_id"?: number | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "payment_allocations_order_id_fkey"
+      columns: ["order_id"]
+isOneToOne: false
+      referencedRelation: "orders"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "payment_allocations_order_id_fkey"
+      columns: ["order_id"]
+isOneToOne: false
+      referencedRelation: "v_order_payment_status"
+      referencedColumns: ["order_id"]
+    },{
+      foreignKeyName: "payment_allocations_order_id_fkey"
+      columns: ["order_id"]
+isOneToOne: false
+      referencedRelation: "v_order_value"
+      referencedColumns: ["order_id"]
+    },{
+      foreignKeyName: "payment_allocations_payment_id_fkey"
+      columns: ["payment_id"]
+isOneToOne: false
+      referencedRelation: "payments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "payment_allocations_pos_sale_id_fkey"
+      columns: ["pos_sale_id"]
+isOneToOne: false
+      referencedRelation: "pos_sales"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"payments": {
+                  Row: {
+                    "amount": number,"client_request_id": string | null,"created_at": string,"customer_id": number,"handed_over": boolean,"handed_over_at": string | null,"handed_over_by": string | null,"id": number,"mode": string,"paid_on": string,"received_by": string,"reference": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount": number,"client_request_id"?: string | null,"created_at"?: string,"customer_id": number,"handed_over"?: boolean,"handed_over_at"?: string | null,"handed_over_by"?: string | null,"id"?: never,"mode": string,"paid_on"?: string,"received_by"?: string,"reference"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "amount"?: number,"client_request_id"?: string | null,"created_at"?: string,"customer_id"?: number,"handed_over"?: boolean,"handed_over_at"?: string | null,"handed_over_by"?: string | null,"id"?: never,"mode"?: string,"paid_on"?: string,"received_by"?: string,"reference"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "payments_customer_id_fkey"
+      columns: ["customer_id"]
+isOneToOne: false
+      referencedRelation: "customers"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"pos_payments": {
+                  Row: {
+                    "amount": number,"created_at": string,"id": number,"mode": string,"sale_id": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount": number,"created_at"?: string,"id"?: never,"mode": string,"sale_id": number,"updated_at"?: string
+                  }
+                  Update: {
+                    "amount"?: number,"created_at"?: string,"id"?: never,"mode"?: string,"sale_id"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "pos_payments_sale_id_fkey"
+      columns: ["sale_id"]
+isOneToOne: false
+      referencedRelation: "pos_sales"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"pos_sale_items": {
+                  Row: {
+                    "created_at": string,"id": number,"line_total": number,"product_id": number,"qty": number,"sale_id": number,"unit_price": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: never,"line_total": number,"product_id": number,"qty": number,"sale_id": number,"unit_price": number,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: never,"line_total"?: number,"product_id"?: number,"qty"?: number,"sale_id"?: number,"unit_price"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "pos_sale_items_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "products"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "pos_sale_items_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_finished_goods_stock"
+      referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "pos_sale_items_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_product_cost"
+      referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "pos_sale_items_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "v_recycled_stock"
+      referencedColumns: ["product_id"]
+    },{
+      foreignKeyName: "pos_sale_items_sale_id_fkey"
+      columns: ["sale_id"]
+isOneToOne: false
+      referencedRelation: "pos_sales"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"pos_sales": {
+                  Row: {
+                    "bill_no": string,"client_request_id": string | null,"created_at": string,"created_by": string | null,"credit_amount": number,"customer_id": number | null,"id": number,"paid_amount": number,"pay_status": string,"sale_date": string,"total": number,"updated_at": string,"void_reason": string | null,"voided_at": string | null,"voided_by": string | null,"voided_on": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "bill_no": string,"client_request_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"credit_amount"?: number,"customer_id"?: number | null,"id"?: never,"paid_amount"?: number,"pay_status": string,"sale_date"?: string,"total": number,"updated_at"?: string,"void_reason"?: string | null,"voided_at"?: string | null,"voided_by"?: string | null,"voided_on"?: string | null
+                  }
+                  Update: {
+                    "bill_no"?: string,"client_request_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"credit_amount"?: number,"customer_id"?: number | null,"id"?: never,"paid_amount"?: number,"pay_status"?: string,"sale_date"?: string,"total"?: number,"updated_at"?: string,"void_reason"?: string | null,"voided_at"?: string | null,"voided_by"?: string | null,"voided_on"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "pos_sales_customer_id_fkey"
+      columns: ["customer_id"]
+isOneToOne: false
+      referencedRelation: "customers"
       referencedColumns: ["id"]
     }
                   ]
@@ -814,7 +1016,47 @@ isOneToOne: false
                 }
           }
           Views: {
-            "v_daily_order_summary": {
+            "v_credit_report": {
+                  Row: {
+                    "balance": number | null,"credit_limit": number | null,"customer_id": number | null,"customer_name": string | null,"customer_type": string | null,"over_limit_by": number | null,"route_id": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"v_customer_ageing": {
+                  Row: {
+                    "bucket_0_7": number | null,"bucket_16_30": number | null,"bucket_30_plus": number | null,"bucket_8_15": number | null,"customer_id": number | null,"customer_name": string | null,"total_outstanding": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"v_customer_balance": {
+                  Row: {
+                    "balance": number | null,"credit_limit": number | null,"customer_id": number | null,"customer_name": string | null,"customer_type": string | null,"delivered_order_value": number | null,"opening_bal": number | null,"payments_total": number | null,"pos_credit_sales": number | null,"route_id": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"v_customer_balance_basic": {
+                  Row: {
+                    "balance": number | null,"credit_limit": number | null,"customer_id": number | null,"customer_name": string | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"v_customer_ledger": {
+                  Row: {
+                    "created_at": string | null,"credit": number | null,"customer_id": number | null,"debit": number | null,"entry_date": string | null,"entry_id": number | null,"entry_type": string | null,"reference": string | null,"running_balance": number | null,"sort_order": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"v_daily_order_summary": {
                   Row: {
                     "delivery_date": string,"product_id": number,"product_name": string,"route_id": number | null,"route_name": string | null,"total_qty": number | null
                   }
@@ -852,6 +1094,14 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"v_day_cash_summary": {
+                  Row: {
+                    "actual_cash": number | null,"cash_expenses": number | null,"cash_pos_sales": number | null,"cash_voids_on_date": number | null,"closed_by": string | null,"diff": number | null,"expected_cash": number | null,"float_change_reason": string | null,"handed_over_cash_collections": number | null,"is_closed": boolean | null,"opening_float": number | null,"summary_date": string | null,"upi_pos_sales": number | null,"upi_voids_on_date": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
                 },"v_finished_goods_stock": {
                   Row: {
                     "active": boolean,"name": string,"product_id": number,"recyclable": boolean,"shelf_life_days": number,"stock_qty": number | null
@@ -859,6 +1109,20 @@ isOneToOne: false
                   ComputedFields: never
                   Relationships: [
                     
+                  ]
+                },"v_order_payment_status": {
+                  Row: {
+                    "allocated_amount": number | null,"customer_id": number,"effective_value": number | null,"order_id": number,"outstanding": number | null,"payment_status": string | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "orders_customer_id_fkey"
+      columns: ["customer_id"]
+isOneToOne: false
+      referencedRelation: "customers"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"v_order_value": {
                   Row: {
@@ -898,6 +1162,14 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"v_sales_summary_by_channel": {
+                  Row: {
+                    "bill_count": number | null,"channel": string | null,"customer_id": number | null,"customer_name": string | null,"gross_amount": number | null,"product_id": number | null,"product_name": string | null,"qty_sold": number | null,"route_id": number | null,"route_name": string | null,"sale_date": string | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
                 },"v_wastage_report": {
                   Row: {
                     "product_id": number | null,"product_name": string,"recycle_loss_qty": number | null,"recycle_loss_value": number | null,"report_date": string | null,"total_loss_qty": number | null,"total_loss_value": number | null,"wastage_qty": number | null,"wastage_value": number | null
@@ -912,11 +1184,20 @@ isOneToOne: false
             "adjust_stock":
 { Args: { "p_client_request_id"?: string,"p_item_id": number,"p_kind": string,"p_qty": number,"p_reason": string }; Returns: number
                            },
+"allocate_payment":
+{ Args: { "p_allocations": Json,"p_payment_id": number }; Returns: undefined
+                           },
 "cancel_order":
 { Args: { "p_order_id": number,"p_reason": string }; Returns: undefined
                            },
 "change_price":
 { Args: { "p_price": number,"p_product_id": number }; Returns: number
+                           },
+"check_credit":
+{ Args: { "p_customer_id": number,"p_extra_amount"?: number }; Returns: Json
+                           },
+"close_cash":
+{ Args: { "p_actual_cash": number,"p_closing_date": string,"p_float_change_reason"?: string,"p_opening_float": number }; Returns: number
                            },
 "confirm_delivery":
 { Args: { "p_client_request_id"?: string,"p_delivery_id": number,"p_lines": Json }; Returns: undefined
@@ -927,11 +1208,19 @@ isOneToOne: false
 "create_order":
 { Args: { "p_client_request_id"?: string,"p_customer_id": number,"p_delivery_date": string,"p_items": Json,"p_notes"?: string,"p_route_id": number }; Returns: number
                            },
+"create_pos_sale":
+{ Args: { "p_client_request_id"?: string,"p_customer_id"?: number,"p_items"?: Json,"p_payments"?: Json,"p_sale_date"?: string }; Returns: Json
+                           },
 "create_production_plan":
 { Args: { "p_plan_date": string }; Returns: number
                            },
 "create_purchase":
 { Args: { "p_bill_no": string,"p_client_request_id"?: string,"p_items": Json,"p_notes"?: string,"p_purchase_date": string,"p_supplier_id": number }; Returns: number
+                           },
+"customer_ageing_as_of":
+{ Args: { "p_as_of"?: string }; Returns: {
+              "bucket_0_7": number,"bucket_16_30": number,"bucket_30_plus": number,"bucket_8_15": number,"customer_id": number,"customer_name": string,"total_outstanding": number
+            }[]
                            },
 "edit_order":
 { Args: { "p_delivery_date": string,"p_items": Json,"p_notes"?: string,"p_order_id": number,"p_route_id": number }; Returns: Json
@@ -947,8 +1236,17 @@ isOneToOne: false
 "latest_rate":
 { Args: { "p_material_id": number }; Returns: number
                            },
+"receive_cash_handover":
+{ Args: { "p_payment_ids": (number)[] }; Returns: number
+                           },
 "record_batch":
 { Args: { "p_allow_negative"?: boolean,"p_client_request_id"?: string,"p_negative_reason"?: string,"p_overrides"?: Json,"p_product_id": number,"p_production_date": string,"p_qty_produced": number,"p_recycled_used"?: number,"p_wastage_qty"?: number,"p_wastage_reason"?: string }; Returns: Json
+                           },
+"record_expense":
+{ Args: { "p_amount": number,"p_category_id": number,"p_client_request_id"?: string,"p_note"?: string,"p_payment_mode"?: string,"p_spent_on"?: string }; Returns: number
+                           },
+"record_payment":
+{ Args: { "p_allocations"?: Json,"p_amount": number,"p_client_request_id"?: string,"p_customer_id": number,"p_mode": string,"p_paid_on"?: string,"p_reference"?: string }; Returns: number
                            },
 "recycle_stock":
 { Args: { "p_client_request_id"?: string,"p_entry_date"?: string,"p_loss_pct"?: number,"p_product_id": number,"p_qty": number,"p_source"?: string,"p_source_id"?: number }; Returns: number
@@ -962,11 +1260,22 @@ isOneToOne: false
 "set_customer_price":
 { Args: { "p_active"?: boolean,"p_customer_id": number,"p_price": number,"p_product_id": number }; Returns: number
                            },
+"set_opening_balance":
+{ Args: { "p_amount": number,"p_customer_id": number,"p_reason": string }; Returns: undefined
+                           },
 "set_opening_stock":
 { Args: { "p_client_request_id"?: string,"p_material_id": number,"p_qty": number }; Returns: number
                            },
 "update_production_plan_item":
 { Args: { "p_plan_id": number,"p_planned_qty": number,"p_product_id": number }; Returns: undefined
+                           },
+"v_day_cash_summary_for_date":
+{ Args: { "p_date"?: string }; Returns: {
+              "actual_cash": number,"cash_expenses": number,"cash_pos_sales": number,"cash_voids_on_date": number,"closed_by": string,"diff": number,"expected_cash": number,"float_change_reason": string,"handed_over_cash_collections": number,"is_closed": boolean,"opening_float": number,"summary_date": string,"upi_pos_sales": number,"upi_voids_on_date": number
+            }[]
+                           },
+"void_pos_sale":
+{ Args: { "p_reason": string,"p_sale_id": number }; Returns: undefined
                            }
           }
           Enums: {
