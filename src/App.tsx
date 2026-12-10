@@ -17,6 +17,9 @@ import {
   OrderDetailPage,
   OrdersPage,
 } from "./features/orders";
+import { CashPage } from "./features/cash";
+import { PaymentsPage } from "./features/payments";
+import { PosPage } from "./features/pos";
 import { ProductDetailPage } from "./features/products/ProductDetailPage";
 import { ProductsPage } from "./features/products/ProductsPage";
 import { ProductionPage } from "./features/production";
@@ -36,6 +39,9 @@ const IMPLEMENTED_PATHS = new Set([
   "/customers",
   "/orders",
   "/deliveries",
+  "/payments",
+  "/pos",
+  "/cash",
   "/production",
   "/products",
   "/stock",
@@ -108,6 +114,17 @@ export function App() {
                     }
                   >
                     <Route path="/deliveries" element={<DeliveryPage />} />
+                    <Route path="/payments" element={<PaymentsPage />} />
+                  </Route>
+
+                  {/* POS Billing & Cash Closing / Expenses (Owner & Accountant only; Sales blocked) */}
+                  <Route
+                    element={
+                      <RequireRole allowedRoles={["owner", "accountant"]} />
+                    }
+                  >
+                    <Route path="/pos" element={<PosPage />} />
+                    <Route path="/cash" element={<CashPage />} />
                   </Route>
 
                   {/* Production (Owner & Accountant only; Sales blocked) */}

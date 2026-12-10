@@ -279,6 +279,18 @@ isOneToOne: false
       referencedColumns: ["product_id"]
     }
                   ]
+                },"import_batches": {
+                  Row: {
+                    "client_request_id": string | null,"created_at": string,"created_by": string | null,"id": number,"inserted_count": number,"mode": string,"sheet_name": string,"skipped_count": number,"updated_at": string,"updated_count": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_request_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: never,"inserted_count"?: number,"mode": string,"sheet_name": string,"skipped_count"?: number,"updated_at"?: string,"updated_count"?: number
+                  }
+                  Update: {
+                    "client_request_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: never,"inserted_count"?: number,"mode"?: string,"sheet_name"?: string,"skipped_count"?: number,"updated_at"?: string,"updated_count"?: number
+                  }
+                  Relationships: []
                 },"order_items": {
                   Row: {
                     "created_at": string,"id": number,"order_id": number,"product_id": number,"qty": number,"unit_price": number,"updated_at": string
@@ -1222,6 +1234,9 @@ isOneToOne: false
               "bucket_0_7": number,"bucket_16_30": number,"bucket_30_plus": number,"bucket_8_15": number,"customer_id": number,"customer_name": string,"total_outstanding": number
             }[]
                            },
+"dashboard_summary":
+{ Args: { "p_from_date"?: string,"p_to_date"?: string }; Returns: Json
+                           },
 "edit_order":
 { Args: { "p_delivery_date": string,"p_items": Json,"p_notes"?: string,"p_order_id": number,"p_route_id": number }; Returns: Json
                            },
@@ -1232,6 +1247,21 @@ isOneToOne: false
                            },
 "health_ping":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"import_customers":
+{ Args: { "p_client_request_id"?: string,"p_mode"?: string,"p_rows": Json }; Returns: Json
+                           },
+"import_employees":
+{ Args: { "p_client_request_id"?: string,"p_mode"?: string,"p_rows": Json }; Returns: Json
+                           },
+"import_products":
+{ Args: { "p_client_request_id"?: string,"p_mode"?: string,"p_rows": Json }; Returns: Json
+                           },
+"import_raw_materials":
+{ Args: { "p_client_request_id"?: string,"p_mode"?: string,"p_rows": Json }; Returns: Json
+                           },
+"import_suppliers":
+{ Args: { "p_client_request_id"?: string,"p_mode"?: string,"p_rows": Json }; Returns: Json
                            },
 "latest_rate":
 { Args: { "p_material_id": number }; Returns: number
@@ -1253,6 +1283,16 @@ isOneToOne: false
                            },
 "repeat_order":
 { Args: { "p_client_request_id"?: string,"p_new_delivery_date": string,"p_source_id": number,"p_source_type": string }; Returns: number
+                           },
+"report_customer_credit":
+{ Args: { "p_as_of"?: string }; Returns: {
+              "bucket_0_7": number,"bucket_16_30": number,"bucket_30_plus": number,"bucket_8_15": number,"credit_limit": number,"customer_id": number,"customer_name": string,"customer_type": string,"outstanding": number,"over_limit": boolean,"paid": number
+            }[]
+                           },
+"report_sales_summary":
+{ Args: { "p_from_date": string,"p_group_by": string,"p_to_date": string }; Returns: {
+              "group_key": string,"group_label": string,"order_qty": number,"order_sales": number,"pos_qty": number,"pos_sales": number,"total_qty": number,"total_sales": number
+            }[]
                            },
 "save_order_template":
 { Args: { "p_customer_id": number,"p_items": Json,"p_name": string,"p_notes"?: string,"p_route_id": number }; Returns: number

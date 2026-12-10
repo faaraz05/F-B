@@ -56,8 +56,8 @@ export const PaymentAllocationItemSchema = z
       .default(null),
     amount: z.coerce
       .number({ invalid_type_error: "Enter allocation amount" })
-      .refine(Number.isFinite, "Enter a valid allocation amount")
-      .positive("Allocation amount must be greater than zero"),
+      .positive("Allocation amount must be greater than zero")
+      .refine(Number.isFinite, "Enter a valid allocation amount"),
   })
   .superRefine((val, ctx) => {
     const hasOrder = val.order_id !== null && val.order_id !== undefined;
@@ -125,8 +125,8 @@ export const RecordPaymentSchema = z
       .positive("Select a customer"),
     amount: z.coerce
       .number({ invalid_type_error: "Enter payment amount" })
-      .refine(Number.isFinite, "Enter a valid payment amount")
-      .positive("Payment amount must be greater than zero"),
+      .positive("Payment amount must be greater than zero")
+      .refine(Number.isFinite, "Enter a valid payment amount"),
     mode: z.enum(PAYMENT_MODES, {
       errorMap: () => ({ message: "Select a valid payment mode" }),
     }),

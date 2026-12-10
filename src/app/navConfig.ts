@@ -3,6 +3,7 @@ import {
   BarChart3,
   ClipboardList,
   Factory,
+  FileSpreadsheet,
   IndianRupee,
   LayoutDashboard,
   Package,
@@ -10,6 +11,7 @@ import {
   Truck,
   UserCheck,
   Users,
+  Wallet,
   Warehouse,
   type LucideIcon,
 } from "lucide-react";
@@ -61,6 +63,12 @@ export const NAV_ITEMS: NavItem[] = [
     roles: ["owner", "accountant"],
   },
   {
+    label: "Cash & Expenses",
+    to: "/cash",
+    icon: Wallet,
+    roles: ["owner", "accountant"],
+  },
+  {
     label: "Production",
     to: "/production",
     icon: Factory,
@@ -88,6 +96,12 @@ export const NAV_ITEMS: NavItem[] = [
     label: "Employees",
     to: "/employees",
     icon: UserCheck,
+    roles: ["owner"],
+  },
+  {
+    label: "Excel Import",
+    to: "/admin-import",
+    icon: FileSpreadsheet,
     roles: ["owner"],
   },
   {

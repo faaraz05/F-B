@@ -39,7 +39,7 @@ export function OpeningBalanceDialog({
   const initialValues = useMemo<OpeningBalanceInput>(
     () => ({
       customer_id: initialCustomer?.id ?? 0,
-      amount: initialCustomer ? String(initialCustomer.opening_bal) : "",
+      amount: initialCustomer ? initialCustomer.opening_bal : 0,
       reason: "",
     }),
     [initialCustomer],
@@ -74,7 +74,7 @@ export function OpeningBalanceDialog({
     setValue("customer_id", id, { shouldValidate: true });
     const cust = customers.find((c) => c.id === id);
     if (cust) {
-      setValue("amount", String(cust.opening_bal), { shouldValidate: true });
+      setValue("amount", cust.opening_bal, { shouldValidate: true });
     }
   };
 

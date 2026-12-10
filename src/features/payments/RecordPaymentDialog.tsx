@@ -89,7 +89,7 @@ export function RecordPaymentDialog({
   const initialValues = useMemo<RecordPaymentInput>(
     () => ({
       customer_id: defaultCustomerId && defaultCustomerId > 0 ? defaultCustomerId : 0,
-      amount: "",
+      amount: undefined as unknown as number,
       mode: allowedModes[0] ?? "cash",
       paid_on: todayIST(),
       reference: "",

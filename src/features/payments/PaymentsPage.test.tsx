@@ -370,6 +370,7 @@ describe("PaymentsPage & CreditLimitWarning", () => {
 
     await waitFor(() => {
       expect(screen.getByRole("button", { name: /Cash Handover/i })).toBeTruthy();
+      expect(screen.getAllByRole("link", { name: /WhatsApp/i }).length).toBeGreaterThan(0);
     });
 
     // Check WhatsApp share link on Tab 1
