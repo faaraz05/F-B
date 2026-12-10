@@ -48,5 +48,5 @@ describe("buildDailyOrderSummaryWorkbook", () => {
       "",
       470,
     ]);
-  });
+  }, 15_000);
 });

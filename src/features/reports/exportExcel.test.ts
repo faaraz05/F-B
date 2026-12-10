@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   INR_EXCEL_FORMAT,
@@ -48,13 +46,16 @@ describe("Excel filenames", () => {
 });
 
 describe("SheetJS lazy-loading", () => {
-  it("never imports xlsx statically at module top-level", () => {
-    const source = readFileSync(
-      resolve(process.cwd(), "src/features/reports/exportExcel.ts"),
-      "utf8",
-    );
-    expect(source).not.toMatch(/^\s*import\s+[\s\S]*?from\s+["']xlsx["']/m);
-    expect(source).toContain('await import("xlsx")');
+  it("never imports xlsx statically at module evaluation time", async () => {
+    vi.resetModules();
+    const xlsxFactory = vi.fn(() => ({ utils: {} }));
+    vi.doMock("xlsx", xlsxFactory);
+
+    await import("./exportExcel");
+    expect(xlsxFactory).not.toHaveBeenCalled();
+
+    vi.doUnmock("xlsx");
+    vi.resetModules();
   });
 });
 

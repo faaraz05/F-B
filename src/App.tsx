@@ -1,3 +1,4 @@
+import { Suspense, lazy } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AppLayout } from "./app/AppLayout";
@@ -6,6 +7,7 @@ import { RequireAuth, RequireRole } from "./app/guards";
 import { HomePage } from "./app/HomePage";
 import { LoginPage } from "./app/LoginPage";
 import { getDefaultRouteForRole, NAV_ITEMS } from "./app/navConfig";
+import { LoadingState } from "./components/LoadingState";
 import { ToastProvider } from "./components/Toast";
 import { CustomerDetailPage } from "./features/customers/CustomerDetailPage";
 import { CustomerPricesPage } from "./features/customers/CustomerPricesPage";
@@ -25,6 +27,18 @@ import { ProductsPage } from "./features/products/ProductsPage";
 import { ProductionPage } from "./features/production";
 import { StockPage } from "./features/stock";
 
+const DashboardPage = lazy(() =>
+  import("./features/dashboard").then((m) => ({ default: m.DashboardPage })),
+);
+const ReportsPage = lazy(() =>
+  import("./features/reports").then((m) => ({ default: m.ReportsPage })),
+);
+const AdminImportPage = lazy(() =>
+  import("./features/admin-import").then((m) => ({
+    default: m.AdminImportPage,
+  })),
+);
+
 function RoleDefaultRedirect() {
   const { profile } = useAuth();
   return (
@@ -36,6 +50,7 @@ function RoleDefaultRedirect() {
 }
 
 const IMPLEMENTED_PATHS = new Set([
+  "/",
   "/customers",
   "/orders",
   "/deliveries",
@@ -45,7 +60,9 @@ const IMPLEMENTED_PATHS = new Set([
   "/production",
   "/products",
   "/stock",
+  "/reports",
   "/employees",
+  "/admin-import",
   "/activity-log",
 ]);
 
@@ -64,11 +81,22 @@ export function App() {
       <ToastProvider>
         <AuthProvider>
           <BrowserRouter>
-            <Routes>
-              <Route path="/login" element={<LoginPage />} />
-              <Route element={<RequireAuth />}>
-                <Route element={<AppLayout />}>
-                  {/* Customers */}
+            <Suspense fallback={<LoadingState label="Loading page..." />}>
+              <Routes>
+                <Route path="/login" element={<LoginPage />} />
+                <Route element={<RequireAuth />}>
+                  <Route element={<AppLayout />}>
+                    {/* Dashboard & Reports (Owner & Accountant only) */}
+                    <Route
+                      element={
+                        <RequireRole allowedRoles={["owner", "accountant"]} />
+                      }
+                    >
+                      <Route path="/" element={<DashboardPage />} />
+                      <Route path="/reports" element={<ReportsPage />} />
+                    </Route>
+
+                    {/* Customers */}
                   <Route
                     element={
                       <RequireRole
@@ -160,9 +188,10 @@ export function App() {
                     <Route path="/stock" element={<StockPage />} />
                   </Route>
 
-                  {/* Employees & Activity Log (Owner only) */}
+                  {/* Employees, Admin Import & Activity Log (Owner only) */}
                   <Route element={<RequireRole allowedRoles={["owner"]} />}>
                     <Route path="/employees" element={<EmployeesPage />} />
+                    <Route path="/admin-import" element={<AdminImportPage />} />
                     <Route
                       path="/activity-log"
                       element={<ActivityLogPage />}
@@ -192,7 +221,8 @@ export function App() {
                   <Route path="*" element={<RoleDefaultRedirect />} />
                 </Route>
               </Route>
-            </Routes>
+              </Routes>
+            </Suspense>
           </BrowserRouter>
         </AuthProvider>
       </ToastProvider>
