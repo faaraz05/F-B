@@ -577,6 +577,7 @@ export function OrderFormDialog({
         </div>
 
         <CreditLimitWarningPlaceholder
+          customerId={selectedCustomer?.id}
           customerName={selectedCustomer?.name}
           creditLimit={Number(selectedCustomer?.credit_limit ?? 0)}
           orderTotal={orderTotal}
