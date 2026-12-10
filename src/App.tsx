@@ -9,24 +9,87 @@ import { LoginPage } from "./app/LoginPage";
 import { getDefaultRouteForRole, NAV_ITEMS } from "./app/navConfig";
 import { LoadingState } from "./components/LoadingState";
 import { ToastProvider } from "./components/Toast";
-import { CustomerDetailPage } from "./features/customers/CustomerDetailPage";
-import { CustomerPricesPage } from "./features/customers/CustomerPricesPage";
-import { CustomersPage } from "./features/customers/CustomersPage";
-import { DeliveryPage } from "./features/delivery";
-import { ActivityLogPage, EmployeesPage } from "./features/employees";
-import {
-  DailyOrderSummaryPage,
-  OrderDetailPage,
-  OrdersPage,
-} from "./features/orders";
-import { CashPage } from "./features/cash";
-import { PaymentsPage } from "./features/payments";
-import { PosPage } from "./features/pos";
-import { ProductDetailPage } from "./features/products/ProductDetailPage";
-import { ProductsPage } from "./features/products/ProductsPage";
-import { ProductionPage } from "./features/production";
-import { StockPage } from "./features/stock";
 
+const CustomersPage = lazy(() =>
+  import("./features/customers/CustomersPage").then((m) => ({
+    default: m.CustomersPage,
+  })),
+);
+const CustomerDetailPage = lazy(() =>
+  import("./features/customers/CustomerDetailPage").then((m) => ({
+    default: m.CustomerDetailPage,
+  })),
+);
+const CustomerPricesPage = lazy(() =>
+  import("./features/customers/CustomerPricesPage").then((m) => ({
+    default: m.CustomerPricesPage,
+  })),
+);
+const DeliveryPage = lazy(() =>
+  import("./features/delivery/DeliveryPage").then((m) => ({
+    default: m.DeliveryPage,
+  })),
+);
+const EmployeesPage = lazy(() =>
+  import("./features/employees/EmployeesPage").then((m) => ({
+    default: m.EmployeesPage,
+  })),
+);
+const ActivityLogPage = lazy(() =>
+  import("./features/employees/ActivityLogPage").then((m) => ({
+    default: m.ActivityLogPage,
+  })),
+);
+const OrdersPage = lazy(() =>
+  import("./features/orders/OrdersPage").then((m) => ({
+    default: m.OrdersPage,
+  })),
+);
+const OrderDetailPage = lazy(() =>
+  import("./features/orders/OrderDetailPage").then((m) => ({
+    default: m.OrderDetailPage,
+  })),
+);
+const DailyOrderSummaryPage = lazy(() =>
+  import("./features/orders/DailyOrderSummaryPage").then((m) => ({
+    default: m.DailyOrderSummaryPage,
+  })),
+);
+const CashPage = lazy(() =>
+  import("./features/cash/CashPage").then((m) => ({
+    default: m.CashPage,
+  })),
+);
+const PaymentsPage = lazy(() =>
+  import("./features/payments/PaymentsPage").then((m) => ({
+    default: m.PaymentsPage,
+  })),
+);
+const PosPage = lazy(() =>
+  import("./features/pos/PosPage").then((m) => ({
+    default: m.PosPage,
+  })),
+);
+const ProductsPage = lazy(() =>
+  import("./features/products/ProductsPage").then((m) => ({
+    default: m.ProductsPage,
+  })),
+);
+const ProductDetailPage = lazy(() =>
+  import("./features/products/ProductDetailPage").then((m) => ({
+    default: m.ProductDetailPage,
+  })),
+);
+const ProductionPage = lazy(() =>
+  import("./features/production/ProductionPage").then((m) => ({
+    default: m.ProductionPage,
+  })),
+);
+const StockPage = lazy(() =>
+  import("./features/stock/StockPage").then((m) => ({
+    default: m.StockPage,
+  })),
+);
 const DashboardPage = lazy(() =>
   import("./features/dashboard").then((m) => ({ default: m.DashboardPage })),
 );

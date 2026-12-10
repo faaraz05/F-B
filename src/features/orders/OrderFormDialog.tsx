@@ -332,7 +332,7 @@ export function OrderFormDialog({
                 value={customerSearch}
                 onChange={(e) => setCustomerSearch(e.target.value)}
                 placeholder="Quick search customer name or phone..."
-                className="min-h-[42px] w-full rounded-md border border-stone-300 bg-white py-2 pr-3 pl-9 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-600 focus:ring-1 focus:ring-amber-600 focus:outline-none"
+                className="min-h-[44px] w-full rounded-md border border-stone-300 bg-white py-2 pr-3 pl-9 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-600 focus:ring-1 focus:ring-amber-600 focus:outline-none"
               />
             </div>
             <select
@@ -424,7 +424,7 @@ export function OrderFormDialog({
             <button
               type="button"
               onClick={handleAddItem}
-              className="inline-flex min-h-[38px] items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+              className="inline-flex min-h-[44px] items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-100"
             >
               <Plus className="h-3.5 w-3.5" />
               Add Product
@@ -463,7 +463,7 @@ export function OrderFormDialog({
                       <select
                         id={`order-item-product-${index}`}
                         {...register(`items.${index}.product_id`)}
-                        className="mt-1 min-h-[42px] w-full rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-sm text-stone-900"
+                        className="mt-1 min-h-[44px] w-full rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-sm text-stone-900"
                       >
                         <option value={0}>Select product</option>
                         {products
@@ -499,7 +499,7 @@ export function OrderFormDialog({
                         min="1"
                         step="1"
                         {...register(`items.${index}.qty`)}
-                        className="mt-1 min-h-[42px] w-full rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-sm text-stone-900"
+                        className="mt-1 min-h-[44px] w-full rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-sm text-stone-900"
                       />
                       {itemErrors?.qty ? (
                         <p className="mt-1 text-xs text-red-600">
@@ -514,7 +514,7 @@ export function OrderFormDialog({
                         onClick={() => remove(index)}
                         disabled={fields.length <= 1}
                         aria-label={`Remove item ${index + 1}`}
-                        className="min-h-[42px] rounded-md p-2 text-stone-500 hover:bg-stone-200 hover:text-red-700 disabled:opacity-30"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md p-2 text-stone-600 hover:bg-stone-200 hover:text-red-700 disabled:opacity-30"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>

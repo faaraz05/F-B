@@ -174,7 +174,7 @@ export function OrdersPage() {
           <div className="flex items-center gap-1.5">
             <Link
               to={`/orders/${row.original.id}`}
-              className="inline-flex min-h-[34px] items-center gap-1 rounded border border-stone-200 px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50"
+              className="inline-flex min-h-[44px] items-center gap-1 rounded border border-stone-200 px-3 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-50"
             >
               <Eye className="h-3.5 w-3.5" />
               View
@@ -189,7 +189,7 @@ export function OrdersPage() {
                     label: `Order #${row.original.id} (${row.original.customers?.name ?? "Customer"})`,
                   })
                 }
-                className="inline-flex min-h-[34px] items-center gap-1 rounded border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-900 hover:bg-amber-100"
+                className="inline-flex min-h-[44px] items-center gap-1 rounded border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-900 hover:bg-amber-100"
               >
                 <Copy className="h-3.5 w-3.5" />
                 Repeat
@@ -254,7 +254,7 @@ export function OrdersPage() {
                   label: `Template "${row.original.name}"`,
                 })
               }
-              className="inline-flex min-h-[34px] items-center gap-1 rounded border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+              className="inline-flex min-h-[44px] items-center gap-1 rounded border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-100"
             >
               <Copy className="h-3.5 w-3.5" />
               Create Order
@@ -305,7 +305,7 @@ export function OrdersPage() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             to="/orders/summary"
-            className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md border border-stone-300 bg-white px-3.5 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-stone-300 bg-white px-3.5 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50"
           >
             <BarChart2 className="h-4 w-4 text-amber-700" />
             Daily Order Summary
@@ -318,7 +318,7 @@ export function OrdersPage() {
                 setSelectedCustomerId(0);
                 setCreateOpen(true);
               }}
-              className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md bg-amber-700 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-800"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-amber-700 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-800"
             >
               <Plus className="h-4 w-4" />
               New Order
@@ -331,9 +331,10 @@ export function OrdersPage() {
       <div className="flex border-b border-stone-200">
         <button
           type="button"
+          aria-pressed={activeTab === "orders"}
           onClick={() => setActiveTab("orders")}
           className={cn(
-            "border-b-2 px-4 py-2.5 text-sm font-medium",
+            "min-h-[44px] border-b-2 px-4 py-2.5 text-sm font-medium",
             activeTab === "orders"
               ? "border-amber-700 text-amber-800"
               : "border-transparent text-stone-600 hover:text-stone-900",
@@ -343,9 +344,10 @@ export function OrdersPage() {
         </button>
         <button
           type="button"
+          aria-pressed={activeTab === "templates"}
           onClick={() => setActiveTab("templates")}
           className={cn(
-            "border-b-2 px-4 py-2.5 text-sm font-medium",
+            "min-h-[44px] border-b-2 px-4 py-2.5 text-sm font-medium",
             activeTab === "templates"
               ? "border-amber-700 text-amber-800"
               : "border-transparent text-stone-600 hover:text-stone-900",
@@ -370,7 +372,7 @@ export function OrdersPage() {
                 <button
                   type="button"
                   onClick={() => setDeliveryDateFilter(todayIST())}
-                  className="text-[11px] font-medium text-amber-800 hover:underline"
+                  className="inline-flex min-h-[44px] items-center px-2 text-xs font-medium text-amber-800 hover:underline"
                 >
                   Today
                 </button>
@@ -380,7 +382,7 @@ export function OrdersPage() {
                 type="date"
                 value={deliveryDateFilter}
                 onChange={(e) => setDeliveryDateFilter(e.target.value)}
-                className="mt-1 min-h-[38px] w-full rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-sm"
               />
             </div>
 
@@ -395,7 +397,7 @@ export function OrdersPage() {
                 id="orders-filter-status"
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="mt-1 min-h-[38px] w-full rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-sm"
               >
                 <option value="all">All statuses</option>
                 {ORDER_STATUSES.map((status) => (
@@ -417,7 +419,7 @@ export function OrdersPage() {
                 id="orders-filter-customer"
                 value={customerFilter}
                 onChange={(e) => setCustomerFilter(e.target.value)}
-                className="mt-1 min-h-[38px] w-full rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-sm"
               >
                 <option value="all">All customers</option>
                 {(customersQuery.data ?? []).map((customer) => (
@@ -445,7 +447,7 @@ export function OrdersPage() {
                       setCustomerFilter("all");
                       setRouteFilter("all");
                     }}
-                    className="inline-flex items-center gap-0.5 text-[11px] font-medium text-stone-600 hover:text-stone-900"
+                    className="inline-flex min-h-[44px] items-center gap-1 px-2 text-xs font-medium text-stone-600 hover:text-stone-900"
                   >
                     <RotateCcw className="h-3 w-3" />
                     Reset
@@ -456,7 +458,7 @@ export function OrdersPage() {
                 id="orders-filter-route"
                 value={routeFilter}
                 onChange={(e) => setRouteFilter(e.target.value)}
-                className="mt-1 min-h-[38px] w-full rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-sm"
               >
                 <option value="all">All routes</option>
                 {(routesQuery.data ?? []).map((route) => (

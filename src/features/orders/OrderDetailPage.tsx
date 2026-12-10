@@ -144,7 +144,7 @@ export function OrderDetailPage() {
         <div>
           <Link
             to="/orders"
-            className="inline-flex items-center gap-1 text-xs font-medium text-stone-600 hover:text-stone-900"
+            className="inline-flex min-h-[44px] items-center gap-1 text-xs font-medium text-stone-600 hover:text-stone-900"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Orders
@@ -165,7 +165,7 @@ export function OrderDetailPage() {
             <button
               type="button"
               onClick={() => setRepeatOpen(true)}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm font-medium text-amber-900 hover:bg-amber-100"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm font-medium text-amber-900 hover:bg-amber-100"
             >
               <Copy className="h-4 w-4" />
               Repeat Order
@@ -175,7 +175,7 @@ export function OrderDetailPage() {
               type="button"
               onClick={() => setTemplateOpen(true)}
               disabled={items.length === 0}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50 disabled:opacity-50"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50 disabled:opacity-50"
             >
               <BookmarkPlus className="h-4 w-4" />
               Save as Template
@@ -185,7 +185,7 @@ export function OrderDetailPage() {
               <button
                 type="button"
                 onClick={() => setEditOpen(true)}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-amber-700 px-3.5 py-2 text-sm font-semibold text-white hover:bg-amber-800"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md bg-amber-700 px-3.5 py-2 text-sm font-semibold text-white hover:bg-amber-800"
               >
                 <Pencil className="h-4 w-4" />
                 Edit Order
@@ -196,7 +196,7 @@ export function OrderDetailPage() {
               <button
                 type="button"
                 onClick={() => setCancelOpen(true)}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-red-300 bg-red-50 px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-100"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-red-300 bg-red-50 px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-100"
               >
                 <XCircle className="h-4 w-4" />
                 Cancel Order

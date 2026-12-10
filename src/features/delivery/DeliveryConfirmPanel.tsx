@@ -508,6 +508,7 @@ export function DeliveryConfirmPanel({
                       <button
                         key={chip}
                         type="button"
+                        aria-pressed={draft.reason === chip}
                         disabled={busy}
                         onClick={() =>
                           updateDraft(draft.order_item_id, (prev) => ({
@@ -516,7 +517,7 @@ export function DeliveryConfirmPanel({
                           }))
                         }
                         className={cn(
-                          "min-h-[36px] rounded-full border px-3 text-xs font-medium",
+                          "min-h-[44px] rounded-full border px-3.5 text-xs font-medium",
                           draft.reason === chip
                             ? "border-amber-700 bg-amber-100 text-amber-950"
                             : "border-stone-300 bg-white text-stone-700 hover:bg-stone-100",

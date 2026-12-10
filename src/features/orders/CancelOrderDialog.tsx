@@ -71,7 +71,7 @@ export function CancelOrderDialog({
             type="button"
             onClick={onClose}
             disabled={submitting}
-            className="min-h-[40px] rounded-md border border-stone-300 bg-white px-3.5 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50 disabled:opacity-50"
+            className="min-h-[44px] rounded-md border border-stone-300 bg-white px-3.5 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50 disabled:opacity-50"
           >
             Keep Order
           </button>
@@ -79,7 +79,7 @@ export function CancelOrderDialog({
             type="submit"
             form="cancel-order-form"
             disabled={submitting}
-            className="min-h-[40px] rounded-md bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-50"
+            className="min-h-[44px] rounded-md bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-50"
           >
             {submitting ? "Cancelling..." : "Confirm Cancel"}
           </button>

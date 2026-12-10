@@ -1,6 +1,7 @@
 import { AlertTriangle, Info } from "lucide-react";
 import { useEffect, useState } from "react";
 import { formatINR } from "../../lib/format";
+import { supabase } from "../../lib/supabase";
 
 export interface CreditLimitWarningPlaceholderProps {
   customerId?: number;
@@ -35,10 +36,9 @@ export function CreditLimitWarningPlaceholder({
 
     const runCheck = async () => {
       try {
-        const mod = await import("../../lib/supabase");
-        if (typeof mod?.supabase?.rpc !== "function") return;
+        if (typeof supabase?.rpc !== "function") return;
 
-        const { data, error } = await mod.supabase.rpc("check_credit", {
+        const { data, error } = await supabase.rpc("check_credit", {
           p_customer_id: customerId,
           p_extra_amount: orderTotal,
         });

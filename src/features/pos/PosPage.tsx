@@ -923,7 +923,7 @@ export function PosPage() {
                         type="button"
                         aria-label={`Remove ${line.name}`}
                         onClick={() => handleRemoveItem(line.product_id)}
-                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-stone-400 hover:bg-red-50 hover:text-red-600"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-stone-600 hover:bg-red-50 hover:text-red-700"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -1048,7 +1048,7 @@ export function PosPage() {
                         type="button"
                         aria-label={`Remove payment ${idx + 1}`}
                         onClick={() => handleRemovePaymentRow(row.id)}
-                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-stone-400 hover:bg-red-50 hover:text-red-600"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-stone-600 hover:bg-red-50 hover:text-red-700"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>

@@ -83,7 +83,7 @@ export function DailyOrderSummaryPage() {
         <div>
           <Link
             to="/orders"
-            className="inline-flex items-center gap-1 text-xs font-medium text-stone-600 hover:text-stone-900"
+            className="inline-flex min-h-[44px] items-center gap-1 text-xs font-medium text-stone-600 hover:text-stone-900"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Orders
@@ -110,7 +110,7 @@ export function DailyOrderSummaryPage() {
               type="date"
               value={deliveryDate}
               onChange={(e) => setDeliveryDate(e.target.value)}
-              className="mt-1 min-h-[40px] rounded-md border border-stone-300 bg-white px-3 py-1.5 text-sm"
+              className="mt-1 min-h-[44px] rounded-md border border-stone-300 bg-white px-3 py-1.5 text-sm"
             />
           </div>
 
@@ -118,7 +118,7 @@ export function DailyOrderSummaryPage() {
             type="button"
             onClick={handleExportExcel}
             disabled={exporting || summaryQuery.isLoading || rows.length === 0}
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-md bg-amber-700 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-800 disabled:opacity-50"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-amber-700 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-800 disabled:opacity-50"
           >
             <Download className="h-4 w-4" />
             {exporting ? "Exporting..." : "Export Excel"}

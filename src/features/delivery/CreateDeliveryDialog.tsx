@@ -352,7 +352,7 @@ export function CreateDeliveryDialog({
                 type="button"
                 onClick={selectAllVisible}
                 disabled={visibleItems.length === 0}
-                className="min-h-[36px] rounded-md border border-stone-300 bg-white px-2.5 text-xs font-semibold text-stone-700 hover:bg-stone-100 disabled:opacity-40"
+                className="min-h-[44px] rounded-md border border-stone-300 bg-white px-3 text-xs font-semibold text-stone-700 hover:bg-stone-100 disabled:opacity-40"
               >
                 Select all
               </button>
@@ -360,7 +360,7 @@ export function CreateDeliveryDialog({
                 type="button"
                 onClick={clearSelection}
                 disabled={selectedItemIds.length === 0}
-                className="min-h-[36px] rounded-md border border-stone-300 bg-white px-2.5 text-xs font-semibold text-stone-700 hover:bg-stone-100 disabled:opacity-40"
+                className="min-h-[44px] rounded-md border border-stone-300 bg-white px-3 text-xs font-semibold text-stone-700 hover:bg-stone-100 disabled:opacity-40"
               >
                 Clear
               </button>
@@ -372,6 +372,7 @@ export function CreateDeliveryDialog({
               <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-stone-400" />
               <input
                 type="search"
+                aria-label="Search assignable order items"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search customer, product, order #..."
@@ -416,6 +417,7 @@ export function CreateDeliveryDialog({
                   >
                     <button
                       type="button"
+                      aria-pressed={groupAllSelected}
                       onClick={() => toggleOrderGroup(group)}
                       className="flex min-h-[44px] w-full items-center justify-between gap-2 bg-stone-100/80 px-3 py-2 text-left hover:bg-stone-100"
                     >
