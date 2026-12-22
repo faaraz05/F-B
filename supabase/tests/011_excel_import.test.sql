@@ -215,7 +215,7 @@ select is(
   'import_customers update mode updates existing customer'
 );
 select is(
-  (select credit_limit from public.customers where name = 'W5I Cust 1' and contact = '9990001111'),
+  (select credit_limit from public.customers where lower(name) = 'w5i cust 1' and contact = '9990001111'),
   3500.00::numeric(12,2),
   'import_customers update mode persists updated credit_limit'
 );
@@ -368,7 +368,7 @@ select is(
   (
     select stock_qty
     from public.v_raw_material_stock
-    where name = 'W5I Flour'
+    where lower(name) = 'w5i flour'
   ),
   75.500::numeric(12,3),
   'import_raw_materials opening_stock > 0 reflects in v_raw_material_stock'
@@ -407,7 +407,7 @@ select is(
   (
     select stock_qty
     from public.v_raw_material_stock
-    where name = 'W5I Flour'
+    where lower(name) = 'w5i flour'
   ),
   75.500::numeric(12,3),
   'import_raw_materials update mode does not re-add opening_stock'

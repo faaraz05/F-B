@@ -282,8 +282,8 @@ begin
     )
     select
       'BENCH-B-' || to_char(d, 'YYYYMMDD') || '-' || lpad(k::text, 2, '0'),
-      d,
-      d + p.shelf_life_days,
+      d::date,
+      d::date + p.shelf_life_days,
       p.id,
       500 + ((extract(doy from d)::int + k * 37) % 400),
       case when (k = 1 and extract(day from d)::int % 5 = 0) then 12 else 0 end,
@@ -402,8 +402,8 @@ begin
     insert into public.orders (customer_id, order_date, delivery_date, route_id, status, cancel_reason, notes, created_by)
     select
       bc.id,
-      (d - 1),
-      d,
+      (d::date - 1),
+      d::date,
       bc.route_id,
       case
         when d = v_today then 'Pending'

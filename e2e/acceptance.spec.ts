@@ -44,13 +44,15 @@ function loadSupabaseEnv(): { url: string; anonKey: string } {
 
   const envLocalPath = path.resolve(process.cwd(), ".env.local");
   if (fs.existsSync(envLocalPath)) {
-    const content = fs.readFileSync(envLocalPath, "utf8");
-    const urlMatch = /^VITE_SUPABASE_URL=(.+)$/m.exec(content);
-    const keyMatch = /^VITE_SUPABASE_ANON_KEY=(.+)$/m.exec(content);
-    if (urlMatch?.[1] && keyMatch?.[1]) {
+    const content = fs.readFileSync(envLocalPath, "utf8").replace(/^\uFEFF/, "");
+    const urlMatch = /^\s*VITE_SUPABASE_URL=(.+)$/m.exec(content);
+    const keyMatch = /^\s*VITE_SUPABASE_ANON_KEY=(.+)$/m.exec(content);
+    const clean = (v?: string) => (v ?? "").trim().replace(/^["']|["']$/g, "");
+    const anonKey = clean(keyMatch?.[1]);
+    if (anonKey) {
       return {
-        url: urlMatch[1].trim(),
-        anonKey: keyMatch[1].trim(),
+        url: clean(urlMatch?.[1]) || "http://127.0.0.1:54321",
+        anonKey,
       };
     }
   }
@@ -240,9 +242,13 @@ test.describe("PRD §9 Acceptance Criteria (E2E)", () => {
       ).toHaveCount(0);
     }
     await page.goto("/pos");
-    await expect(page).toHaveURL(/\/customers$/);
+    await expect(
+      page.getByRole("heading", { name: "Access Restricted" }),
+    ).toBeVisible();
     await page.goto("/employees");
-    await expect(page).toHaveURL(/\/customers$/);
+    await expect(
+      page.getByRole("heading", { name: "Access Restricted" }),
+    ).toBeVisible();
     await signOutViaUI(page);
 
     // 2. Accountant role
@@ -271,7 +277,9 @@ test.describe("PRD §9 Acceptance Criteria (E2E)", () => {
       ).toHaveCount(0);
     }
     await page.goto("/employees");
-    await expect(page).toHaveURL(/\/$/);
+    await expect(
+      page.getByRole("heading", { name: "Access Restricted" }),
+    ).toBeVisible();
     await signOutViaUI(page);
 
     // 3. Owner role
@@ -766,10 +774,16 @@ test.describe("PRD §9 Acceptance Criteria (E2E)", () => {
     );
     expect(Number(afterStock.stock_qty)).toBe(initialFg - 10);
 
+    const [sum1] = await supabaseRpc<
+      Array<{ expected_cash: number; opening_float: number }>
+    >(ownerAuth.accessToken, "v_day_cash_summary_for_date", { p_date: day1 });
+    expect(Number(sum1.expected_cash)).toBe(
+      Number(sum1.opening_float) + 10 * appam.price,
+    );
     await supabaseRpc(ownerAuth.accessToken, "close_cash", {
       p_closing_date: day1,
-      p_opening_float: 0,
-      p_actual_cash: 10 * appam.price,
+      p_opening_float: sum1.opening_float,
+      p_actual_cash: sum1.expected_cash,
     });
 
     // Day 2: POS split Cash ₹50 + UPI ₹20 (10 Appam), close cash carrying float
@@ -820,7 +834,9 @@ test.describe("PRD §9 Acceptance Criteria (E2E)", () => {
       .getByRole("link", { name: "Cash & Expenses", exact: true })
       .click();
     await page.getByRole("tab", { name: /Closing History/i }).click();
-    await expect(page.getByText(/Exact Match|Cash Short/i).first()).toBeVisible();
+    const day3Label = day3.split("-").reverse().join("-");
+    await expect(page.getByText(day3Label).first()).toBeVisible();
+    await expect(page.getByText("-₹5.00").first()).toBeVisible();
     await signOutViaUI(page);
   });
 

@@ -1,6 +1,16 @@
 import fs from "node:fs";
 import { chromium, defineConfig, devices } from "@playwright/test";
 
+// Ensure local E2E traffic to 127.0.0.1 / localhost never routes through a host HTTP proxy.
+process.env.NO_PROXY = "127.0.0.1,localhost";
+process.env.no_proxy = "127.0.0.1,localhost";
+if (!process.env.CI) {
+  delete process.env.http_proxy;
+  delete process.env.https_proxy;
+  delete process.env.HTTP_PROXY;
+  delete process.env.HTTPS_PROXY;
+}
+
 function resolveBrowserUse() {
   if (process.env.CI) {
     return { ...devices["Desktop Chrome"] };
@@ -50,6 +60,9 @@ export default defineConfig({
     baseURL: "http://127.0.0.1:4173",
     trace: "on-first-retry",
     screenshot: "only-on-failure",
+    launchOptions: {
+      args: ["--no-proxy-server"],
+    },
   },
   projects: [
     {

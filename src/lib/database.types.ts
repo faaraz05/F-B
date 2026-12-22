@@ -290,7 +290,9 @@ isOneToOne: false
                   Update: {
                     "client_request_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"id"?: never,"inserted_count"?: number,"mode"?: string,"sheet_name"?: string,"skipped_count"?: number,"updated_at"?: string,"updated_count"?: number
                   }
-                  Relationships: []
+                  Relationships: [
+                    
+                  ]
                 },"order_items": {
                   Row: {
                     "created_at": string,"id": number,"order_id": number,"product_id": number,"qty": number,"unit_price": number,"updated_at": string

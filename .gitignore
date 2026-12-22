@@ -12,3 +12,7 @@ dist/
 # Supabase local temp state
 supabase/.temp/
 supabase/.branches/
+
+# Playwright artifacts
+playwright-report/
+test-results/
